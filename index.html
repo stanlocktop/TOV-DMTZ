@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ТОВ «ДНІПРОВСЬКИЙ МЕХАНО-ТРАКТОРНИЙ ЗАВОД» — офіційний виробник тракторів ДМТЗ, EUROFENG, TERRA FORCE. Самовивіз зі складу в Тернополі. Вигідні ціни від заводу.">
+  <title>ДМТЗ — Дніпровський Механо-Тракторний Завод | Продаж сільгосптехніки</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --dm-blue: #0033a0;
+      --dm-yellow: #ffcc00;
+      --dm-dark: #001f5e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    * {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, transform, opacity;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 200ms;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-width: 320px;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes floatShape {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(300%); }
+    }
+
+    .animate-on-scroll { opacity: 0; will-change: transform, opacity; }
+    .animate-on-scroll.visible               { animation: fadeInUp   800ms forwards; }
+    .animate-on-scroll.fade-left.visible     { animation: fadeInLeft  800ms forwards; }
+    .animate-on-scroll.fade-right.visible    { animation: fadeInRight 800ms forwards; }
+    .animate-on-scroll.scale.visible         { animation: scaleIn     600ms forwards; }
+    .product-card { animation: scaleIn  600ms backwards; }
+    .adv-card     { animation: fadeInUp 600ms backwards; }
+
+    /* ── Top bar ── */
+    .top-bar {
+      background: linear-gradient(90deg, var(--dm-yellow), #ffe066);
+      color: var(--dm-dark);
+      font-weight: 700;
+      font-size: clamp(0.72rem, 2.2vw, 0.95rem);
+      box-shadow: 0 2px 8px rgba(0, 51, 160, 0.15);
+    }
+    .top-bar .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px 16px;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .top-bar .top-bar-inner { justify-content: space-between; text-align: left; }
+    }
+
+    /* ── Header / Navbar ── */
+#main-header {
+  background: linear-gradient(90deg, var(--dm-dark), var(--dm-blue));
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  max-width: 80%; /* Чтобы лого не вытесняло кнопки меню */
+}
+
+.navbar-brand .logo-abbr {
+  background: var(--dm-yellow);
+  color: var(--dm-dark);
+  padding: 2px 12px; /* Увеличил вертикальный паддинг для симметрии */
+  border-radius: 12px; /* Уменьшил радиус, так как 22px на переносах выглядит плохо */
+  font-size: clamp(1rem, 3.5vw, 1.9rem); /* Снизил минимальный порог */
+  font-weight: 700;
+  letter-spacing: -0.5px; /* Слишком сильный минус (-2px) сливает буквы в кашу */
+  animation: scaleIn 800ms ease;
+  
+  /* Адаптация переноса */
+  white-space: normal;  /* РАЗРЕШАЕМ ПЕРЕНОС */
+  display: inline-block;
+  line-height: 1.1;
+  text-align: center;
+}
+
+  /* Контейнер для текста, если нужно ограничить ширину */
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Адаптация под конкретно маленькие экраны (телефоны) */
+  @media (max-width: 576px) {
+    .navbar-brand {
+      max-width: 70%; 
+    }
+    
+    .navbar-brand .logo-abbr {
+      font-size: 0.85rem; /* Уменьшаем шрифт, чтобы название не занимало весь экран */
+      padding: 4px 8px;
+      letter-spacing: 0;   /* Убираем отрицательный интервал для читабельности */
+      border-radius: 8px;
+    }
+
+    /* Если есть иконка через fs-2 (как в HTML), принудительно уменьшаем её */
+    .logo-icon.fs-2 {
+      font-size: 1.5rem !important; 
+      margin-right: 8px !important;
+    }
+  }
+
+  /* Для экстремально узких экранов (320px) */
+  @media (max-width: 360px) {
+    .navbar-brand .logo-abbr {
+      font-size: 0.75rem;
+    }
+  }
+
+    /* Бургер-кнопка */
+    .navbar-toggler {
+      border-color: rgba(255,255,255,0.5);
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Мобільне меню */
+    .navbar-collapse {
+      padding-top: 0.5rem;
+    }
+    @media (max-width: 991px) {
+      .navbar-nav { padding-bottom: 0.75rem; }
+      .navbar-nav .nav-link { padding: 0.5rem 0; }
+      .navbar-collapse .d-flex { flex-wrap: wrap; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #001f5e 0%, #0033a0 100%);
+      position: relative;
+      overflow: hidden;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      background: radial-gradient(circle, rgba(255,204,0,0.25) 0%, transparent 70%);
+      animation: floatShape 25s infinite linear;
+      pointer-events: none;
+    }
+    .hero::before { top: -40%; right: -20%; width: clamp(300px,50vw,700px); height: clamp(300px,50vw,700px); }
+    .hero::after  { bottom: -30%; left: -15%; width: clamp(250px,45vw,600px); height: clamp(250px,45vw,600px); animation-direction: reverse; }
+
+    .hero-badge { animation: scaleIn 900ms ease; font-size: clamp(0.8rem, 2vw, 1rem); }
+
+    .hero-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 5.5vw, 3.8rem);
+      line-height: 1.07;
+      animation: fadeInUp 1000ms ease;
+      word-break: break-word;
+    }
+
+    .accent { color: var(--dm-yellow); text-shadow: 0 0 25px rgba(255, 204, 0, 0.6); }
+
+    .hero-list { font-size: clamp(0.9rem, 2.5vw, 1.15rem); }
+    .hero-list li {
+      opacity: 0;
+      animation: fadeInLeft 800ms forwards;
+    }
+    .hero-list li:nth-child(1) { animation-delay: 400ms; }
+    .hero-list li:nth-child(2) { animation-delay: 700ms; }
+
+    /* ── Buttons ── */
+    .btn-primary-cta {
+        background-color: var(--dm-yellow);
+        color: var(--dm-dark);
+        border: 3px solid var(--dm-dark);
+        font-weight: 700;
+        padding: 12px 28px;
+        border-radius: 50px;
+        box-shadow: 0 8px 20px rgba(255, 204, 0, 0.4);
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        position: relative;
+        overflow: hidden;
+        white-space: nowrap;
+        
+        display: inline-flex;
+        align-items: center;      /* Центрирует по вертикали */
+        justify-content: center;   /* ДОБАВИТЬ: Центрирует по горизонтали */
+        gap: 0.4rem;
+        
+        text-align: center;        /* На всякий случай для строчных элементов */
+    }
+    .btn-primary-cta:hover {
+      background-color: var(--dm-dark);
+      color: var(--dm-yellow);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 51, 160, 0.3);
+    }
+    .btn-primary-cta::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 40%; height: 300%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-25deg);
+      animation: shimmer 4s linear infinite;
+    }
+
+    .btn-outline-cta {
+      border: 3px solid var(--dm-yellow);
+      color: var(--dm-yellow);
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      white-space: nowrap;
+    }
+    .btn-outline-cta:hover {
+      background: var(--dm-yellow);
+      color: var(--dm-dark);
+    }
+
+    /* ── Stats ── */
+    .stat-item {
+      background: rgba(0, 51, 160, 0.07);
+      border: 2px solid rgba(0, 51, 160, 0.2);
+      border-radius: 20px;
+      padding: clamp(16px, 3vw, 24px) clamp(12px, 2vw, 15px);
+      text-align: center;
+      height: 100%;
+    }
+    .stat-num {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--dm-blue);
+    }
+
+    /* ── Catalog filter ── */
+    .filter-bar {
+      background: rgba(0, 51, 160, 0.08);
+      border-radius: 50px;
+      padding: 8px;
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+    }
+    .filter-btn { white-space: nowrap; }
+
+    /* ── Product card ── */
+    .product-card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 51, 160, 0.12);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .product-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 25px 45px rgba(255, 204, 0, 0.35);
+      }
+      .product-card:hover img { transform: scale(1.08); }
+    }
+
+    .product-img-wrap {
+      position: relative;
+      padding-top: 65%;
+      overflow: hidden;
+    }
+    .product-img-wrap img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    /* ── Advantages ── */
+    .adv-card {
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 51, 160, 0.1);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 2.5vw, 1.5rem);
+      background: #fff;
+    }
+    .adv-card__num {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: var(--dm-yellow);
+      color: var(--dm-dark);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: 0 6px 15px rgba(0, 51, 160, 0.25);
+    }
+
+    /* ── Contact cards ── */
+    .contact-card {
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 51, 160, 0.1);
+    }
+    .contact-card table td {
+      word-break: break-word;
+      vertical-align: top;
+      padding: 0.5rem 0.75rem;
+    }
+
+    /* ── CTA strip ── */
+    #cta-strip .cta-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      #cta-strip .cta-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+    #cta-strip .cta-phone {
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    footer .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      footer .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+    footer p { font-size: clamp(0.75rem, 2vw, 0.9rem); }
+
+    /* ── Modal ── */
+    .modal-content {
+      border-radius: 20px;
+      border: 4px solid var(--dm-yellow);
+      animation: scaleIn 400ms ease;
+    }
+    #modal-product-name {
+      font-size: clamp(1rem, 3.5vw, 1.5rem);
+      word-break: break-word;
+    }
+    .modal-header { flex-wrap: wrap; gap: 0.5rem; }
+    .modal-title  { font-size: clamp(0.9rem, 2.5vw, 1.15rem); word-break: break-word; }
+
+    /* ── Utility ── */
+    .section-head h2   { font-size: clamp(1.5rem, 4.5vw, 2.8rem); }
+    .section-head p    { font-size: clamp(0.95rem, 2.5vw, 1.3rem); }
+
+    /* ── Large screens ── */
+    @media (min-width: 1400px) {
+      .container { max-width: 1380px; }
+    }
+    @media (min-width: 2200px) {
+      .container { max-width: 1800px; }
+      body { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="top-bar" class="top-bar py-2">
+  <div class="container">
+    <div class="top-bar-inner">
+      <span><i class="bi bi-clock"></i> Пн–Пт: 9:00–18:00 &nbsp;|&nbsp; Сб: 9:00–15:00</span>
+      <span class="d-none d-sm-inline"><i class="bi bi-geo-alt-fill"></i> м. Тернопіль, вул. Острозького В.К., 4</span>
+      <span><i class="bi bi-telephone-fill"></i> +38 (096) 950-17-86</span>
+    </div>
+  </div>
+</div>
+
+<header id="main-header">
+  <nav class="navbar navbar-expand-lg py-2 py-lg-3">
+    <div class="container">
+      <a href="#" class="navbar-brand d-flex align-items-center text-white text-decoration-none">
+        <div class="logo-icon me-2 fs-2"><i class="bi bi-gear-wide-connected"></i></div>
+        <div class="logo-text">
+          <span class="logo-abbr">ТОВ «ДНІПРОВСЬКИЙ МЕХАНО-ТРАКТОРНИЙ ЗАВОД»</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Відкрити меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-lg-auto gap-lg-4 fs-5 fw-semibold mt-2 mt-lg-0">
+          <li class="nav-item"><a href="#catalog"    class="nav-link text-white">Каталог</a></li>
+          <li class="nav-item"><a href="#advantages" class="nav-link text-white">Переваги</a></li>
+          <li class="nav-item"><a href="#contacts"   class="nav-link text-white">Контакти</a></li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3 mt-lg-0">
+          <a href="tel:+380969501786" class="text-white text-decoration-none fw-bold d-flex align-items-center d-none d-xl-flex">
+            <i class="bi bi-telephone-fill me-2"></i>+38 (096) 950-17-86
+          </a>
+          <a href="tel:+380969501786" class="btn btn-primary-cta">
+            <i class="bi bi-telephone-fill"></i>
+            <span>Зателефонувати</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="hero text-white">
+  <div class="container position-relative" style="z-index:2">
+    <div class="row align-items-center gy-4">
+
+      <!-- На мобільних текст іде першим -->
+      <div class="col-12 col-lg-6 order-1 order-lg-2">
+        <div class="hero-img-wrap position-relative rounded-4 overflow-hidden shadow-lg animate-on-scroll scale">
+          <div class="hero-img-glow position-absolute top-0 start-0 w-100 h-100"
+               style="background: radial-gradient(circle, #ffcc00 20%, transparent 70%); filter: blur(40px); opacity: 0.35; z-index: 1; pointer-events:none;"></div>
+          <img src="img/Terra Force 454LXL.jpg" alt="Трактор ДМТЗ" class="img-fluid w-100"
+               onerror="this.style.opacity='.25'; this.onerror=null;">
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6 order-2 order-lg-1 hero-content">
+        <div class="hero-badge d-inline-flex align-items-center gap-2 px-3 py-2 bg-white text-dark rounded-pill mb-3 animate-on-scroll scale">
+          <i class="bi bi-patch-check-fill text-success"></i>
+          Офіційний виробник з 2023 року
+        </div>
+        <h1 class="hero-title mb-3">Сільгосптехніка<br><span class="accent">від заводу</span> —<br>без посередників</h1>
+        <ul class="hero-list list-unstyled mb-4">
+          <li class="d-flex align-items-start gap-2 mb-2">
+            <i class="bi bi-check-circle-fill text-warning flex-shrink-0" style="margin-top:3px"></i>
+            <span>Трактори ДМТЗ, EUROFENG, TERRA FORCE</span>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill text-warning flex-shrink-0" style="margin-top:3px"></i>
+            <span>Потужність від 22 до 50 к.с.</span>
+          </li>
+        </ul>
+        <div class="hero-actions d-flex flex-column flex-sm-row gap-3">
+          <a href="#catalog" class="btn btn-primary-cta">Відкрити каталог</a>
+          <a href="tel:+380969501786" class="btn btn-outline-cta">+38 (096) 950-17-86</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS BAR ===== -->
+<section id="stats-bar" class="py-4 py-md-5 bg-white">
+  <div class="container">
+    <div class="row g-3 g-md-4 text-center justify-content-center">
+      <div class="col-4"><div class="stat-item animate-on-scroll"><div class="stat-num" data-count="7">3</div><div class="fw-semibold">роки на ринку</div></div></div>
+      <div class="col-4"><div class="stat-item animate-on-scroll"><div class="stat-num" data-count="24">22</div><div class="fw-semibold">моделі техніки</div></div></div>
+      <div class="col-4"><div class="stat-item animate-on-scroll"><div class="stat-num" data-count="1000">100+</div><div class="fw-semibold">клієнтів</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATALOG ===== -->
+<section id="catalog" class="py-5 bg-light">
+  <div class="container">
+    <div class="section-head text-center mb-4 mb-md-5 animate-on-scroll">
+      <h2 class="fw-bold">Каталог техніки</h2>
+      <p class="text-muted">Вся техніка в наявності — готова до самовивозу</p>
+    </div>
+    <div class="text-center mb-4">
+      <div class="filter-bar">
+        <button class="btn btn-sm btn-dark rounded-pill px-3 filter-btn active" data-filter="all">Всі</button>
+        <button class="btn btn-sm btn-outline-dark rounded-pill px-3 filter-btn" data-filter="tractor">Трактори</button>
+      </div>
+    </div>
+
+    <div class="row g-3 g-md-4" id="catalog-container"></div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section id="advantages" class="py-5">
+  <div class="container">
+    <div class="section-head text-center mb-4 mb-md-5 animate-on-scroll">
+      <h2 class="fw-bold">Чому обирають ДМТЗ</h2>
+      <p class="text-muted">Понад 3 роки постачаємо сільгосптехніку по всій Україні</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-xl-4"><div class="adv-card h-100 animate-on-scroll"><div class="adv-card__num">01</div><div class="adv-card__icon fs-1 mb-3 text-warning"><i class="bi bi-currency-dollar"></i></div><h4 class="fw-bold">Ціни від імпортера</h4><p>Прямі поставки — найнижчі ціни в Україні.</p></div></div>
+      <div class="col-12 col-md-6 col-xl-4"><div class="adv-card h-100 animate-on-scroll"><div class="adv-card__num">02</div><div class="adv-card__icon fs-1 mb-3 text-warning"><i class="bi bi-box-seam-fill"></i></div><h4 class="fw-bold">Самовивіз зі складу</h4><p>Швидко та без черг зі складу імпортераp></div></div>
+      <div class="col-12 col-md-6 col-xl-4"><div class="adv-card h-100 animate-on-scroll"><div class="adv-card__num">03</div><div class="adv-card__icon fs-1 mb-3 text-warning"><i class="bi bi-shield-fill-check"></i></div><h4 class="fw-bold">Гарантована якість</h4><p>Сертифікована техніка з документами.</p></div></div>
+      <div class="col-12 col-md-6 col-xl-4"><div class="adv-card h-100 animate-on-scroll"><div class="adv-card__num">04</div><div class="adv-card__icon fs-1 mb-3 text-warning"><i class="bi bi-file-earmark-check-fill"></i></div><h4 class="fw-bold">Прозора угода</h4><p>Право власності відразу.</p></div></div>
+      <div class="col-12 col-md-6 col-xl-4"><div class="adv-card h-100 animate-on-scroll"><div class="adv-card__num">05</div><div class="adv-card__icon fs-1 mb-3 text-warning"><i class="bi bi-collection-fill"></i></div><h4 class="fw-bold">Широкий асортимент</h4><p>Від 22 до 50 к.с. в наявності.</p></div></div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="adv-card adv-card--cta h-100 p-4 d-flex flex-column justify-content-center text-center animate-on-scroll">
+          <p class="fs-3 fw-bold mb-4">Залишилися питання?<br>Телефонуйте — відповімо миттєво!</p>
+          <a href="tel:+380969501786" class="btn btn-primary-cta mt-auto">Зателефонувати</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section id="contacts" class="py-5 bg-light">
+  <div class="container">
+    <div class="section-head text-center mb-4 mb-md-5 animate-on-scroll">
+      <h2 class="fw-bold">Контакти та реквізити</h2>
+      <p class="text-muted">Завжди раді відповісти на ваші питання</p>
+    </div>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-lg-7">
+        <div class="contact-card p-3 p-md-5 bg-white animate-on-scroll fade-left">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <i class="bi bi-card-list fs-2 text-warning flex-shrink-0"></i>
+            <h3 class="mb-0 fs-5 fs-md-4">Реквізити підприємства</h3>
+          </div>
+          <div class="table-responsive">
+          <table class="table table-borderless">
+            <tbody>
+              <tr><td class="fw-semibold text-nowrap pe-3">Повна назва</td><td>ТОВ «ДНІПРОВСЬКИЙ МЕХАНО-ТРАКТОРНИЙ ЗАВОД»</td></tr>
+              <tr><td class="fw-semibold text-nowrap pe-3">Код ЄДРПОУ</td><td>43048805</td></tr>
+              <tr><td class="fw-semibold text-nowrap pe-3">Дата заснування</td><td>07.06.2019</td></tr>
+              <tr><td class="fw-semibold text-nowrap pe-3">Юридична адреса</td><td>46002, Україна, Тернопільський р-н, Тернопільська обл., м. Тернопіль, вул. Острозького В.К., буд. 4</td></tr>
+              <tr><td class="fw-semibold text-nowrap pe-3">Телефон</td><td><a href="tel:+380969501786">+38 (096) 950-17-86</a></td></tr>
+              <tr><td class="fw-semibold text-nowrap pe-3">E-mail</td><td><a href="mailto:dnipromtplant@gmail.com" class="text-break">dnipromtplant@gmail.com</a></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="contact-card p-3 p-md-5 bg-white h-100 animate-on-scroll fade-right">
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <i class="bi bi-building fs-2 text-warning flex-shrink-0 mt-1"></i>
+            <h3 class="mb-0 fs-6 fs-md-5">ТОВ «ДНІПРОВСЬКИЙ МЕХАНО-ТРАКТОРНИЙ ЗАВОД»</h3>
+          </div>
+          <div class="contact-list">
+            <div class="d-flex gap-3 mb-3"><i class="bi bi-geo-alt-fill fs-5 text-warning flex-shrink-0 mt-1"></i><span class="text-break">46002, Україна, Тернопільський р-н, Тернопільська обл.,<br>м. Тернопіль, вул. Острозького В.К., буд. 4</span></div>
+            <div class="d-flex gap-3 mb-3"><i class="bi bi-telephone-fill fs-5 text-warning flex-shrink-0 mt-1"></i><a href="tel:+380969501786" class="fs-6 text-break">+38 (096) 950-17-86</a></div>
+            <div class="d-flex gap-3 mb-3"><i class="bi bi-envelope-fill fs-5 text-warning flex-shrink-0 mt-1"></i><a href="mailto:dnipromtplant@gmail.com" class="fs-6 text-break">dnipromtplant@gmail.com</a></div>
+            <div class="d-flex gap-3"><i class="bi bi-clock-fill fs-5 text-warning flex-shrink-0 mt-1"></i><span>Пн–Пт: 9:00 – 18:00 &nbsp;|&nbsp; Сб: 9:00 – 15:00</span></div>
+          </div>
+          <a href="tel:+380969501786" class="btn btn-primary-cta w-100 mt-4">Зателефонувати зараз</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA STRIP ===== -->
+<div id="cta-strip" class="py-4 py-md-5 bg-dark text-white">
+  <div class="container">
+    <div class="cta-inner animate-on-scroll">
+      <div>
+        <p class="mb-1 fw-semibold" style="font-size:clamp(1rem,2.5vw,1.35rem)">Вся техніка відпускається зі складу імпортера</p>
+        <p class="mb-0"><strong style="color:#ffcc00">ТІЛЬКИ САМОВИВІЗ · БЕЗ ДОСТАВКИ</strong></p>
+      </div>
+      <a href="tel:+380969501786" class="cta-phone d-flex align-items-center gap-2 text-white text-decoration-none fw-bold">
+        <i class="bi bi-telephone-fill"></i>+38 (096) 950-17-86
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-4 py-md-5 bg-dark text-white">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="d-flex align-items-center">
+        <div class="me-2 fs-3"><i class="bi bi-gear-wide-connected"></i></div>
+        <span class="fw-bold fs-4">ДМТЗ</span>
+      </div>
+      <div>
+        <p class="mb-1">© 2026 ТОВ «ДНІПРОВСЬКИЙ МЕХАНО-ТРАКТОРНИЙ ЗАВОД» · Код ЄДРПОУ 43048805</p>
+        <p class="mb-0">Всі ціни уточнюйте по телефону · <a href="mailto:dnipromtplant@gmail.com" class="text-warning text-decoration-none text-break">dnipromtplant@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background: var(--dm-dark); color:#fff;">
+        <div class="d-flex align-items-center gap-2 overflow-hidden">
+          <i class="bi bi-list-check fs-4 flex-shrink-0"></i>
+          <h5 class="modal-title mb-0" id="modal-title">Технічні характеристики</h5>
+        </div>
+        <button type="button" class="btn-close btn-close-white ms-2 flex-shrink-0" data-bs-dismiss="modal" aria-label="Закрити"></button>
+      </div>
+      <div class="modal-body">
+        <h4 id="modal-product-name" class="text-center mb-3 fw-bold"></h4>
+        <div class="modal-img-wrap mb-4 rounded-3 overflow-hidden" style="max-height:280px;">
+          <img id="modal-img" src="" alt="Фото товару" class="img-fluid w-100" style="object-fit:cover; max-height:280px;">
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th style="width:40px">№</th><th>Характеристика</th><th>Параметри</th></tr>
+            </thead>
+            <tbody id="modal-specs-body"></tbody>
+          </table>
+        </div>
+        <div id="modal-note" class="alert alert-warning mt-3 mb-0" style="display:none;"></div>
+      </div>
+      <div class="modal-footer flex-wrap gap-2">
+        <a href="tel:+380969501786" class="btn btn-primary-cta">Уточнити ціну</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрити</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const products = [
+    { 
+        id: 1, 
+        category: "tractor", 
+        title: "EUROFENG 554XL", 
+        img: "img/EUROFENG 554XL.jpg", 
+        shortDesc: "Потужність 50.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "EUROFENG"},
+            {num: 2, char: "Модель трактора", param: "EUROFENG 554XL"},
+            {num: 3, char: "Тип двигуна", param: "Чотирьохциліндровий, 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "36,8 (50,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "8.30-20.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "12.40-28.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "3170"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 8 швидкості назад (4+4)х2"}
+        ] 
+    },
+    { 
+        id: 2, 
+        category: "tractor", 
+        title: "TERRA FORCE 244", 
+        img: "img/TERRA FORCE 244.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 244"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.00-14.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-20.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "6 швидкостей вперед, нейтральна, 2 швидкості назад (3+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 3, 
+        category: "tractor", 
+        title: "TERRA FORCE 244S", 
+        img: "img/TERRA FORCE 244S.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 244S"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.00-14.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-20.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "6 швидкостей вперед, нейтральна, 2 швидкості назад (3+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 4, 
+        category: "tractor", 
+        title: "TERRA FORCE 244М", 
+        img: "img/TERRA FORCE 244М.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 244М"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.00-14.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-20.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "6 швидкостей вперед, нейтральна, 2 швидкості назад (3+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 5, 
+        category: "tractor", 
+        title: "TERRA FORCE 255Х", 
+        img: "img/TERRA FORCE 255Х.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 255X"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.00-14.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-20.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "6 швидкостей вперед, нейтральна, 2 швидкості назад (3+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 6, 
+        category: "tractor", 
+        title: "TERRA FORCE 255ХL", 
+        img: "img/TERRA FORCE 255ХL.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 255XL"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.50-16.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-24.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкості назад (4+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 7, 
+        category: "tractor", 
+        title: "TERRA FORCE 3254HX", 
+        img: "img/TERRA FORCE 3254HX.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 3254HX"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий, 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "7.50-16.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "11.20-24.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2350"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкості назад (4+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 8, 
+        category: "tractor", 
+        title: "Terra Force 3254RX", 
+        img: "img/Terra Force 3254RX.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "Terra Force"},
+            {num: 2, char: "Модель трактора", param: "Terra Force 3254RX"},
+            {num: 3, char: "Тип двигуна", param: "3-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "17,6 (24,0)"},
+            {num: 5, char: "Головна передача", param: "Пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540/1000"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "7.50－16.0(ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "11.2-24.0(ялинка)"},
+            {num: 14, char: "Діаметр циліндра / Хід поршня , мм", param: "85/90"},
+            {num: 15, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1531"},
+            {num: 16, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 17, char: "Обсяг паливного бака , л", param: "30"},
+            {num: 18, char: "Кількість швидкостей в коробці передач", param: "4 швидкостей вперед, нейтральна, 2 швидкостей назад (4+1)х2"},
+            {num: 19, char: "Колісна база, мм", param: "1800"},
+            {num: 20, char: "Мінімальний кліренс", param: "330"},
+            {num: 21, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3350х1500х1860"}
+        ] 
+    },
+    { 
+        id: 9, 
+        category: "tractor", 
+        title: "Terra Force 454", 
+        img: "img/Terra Force 454.jpg", 
+        shortDesc: "Потужність 45.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "Terra Force"},
+            {num: 2, char: "Модель трактора", param: "Terra Force 454"},
+            {num: 3, char: "Тип двигуна", param: "4-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "33,1 (45,0)"},
+            {num: 5, char: "Головна передача", param: "Пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540/1000"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "7.50－20.0(ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "11.2-28.0(ялинка)"},
+            {num: 14, char: "Робочий об'єм камеризгоряння (циліндрів), см³", param: "2545"},
+            {num: 15, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 16, char: "Обсяг паливного бака , л", param: "40"},
+            {num: 17, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкостей назад (4+1)х2"},
+            {num: 18, char: "Колісна база, мм", param: "1833"},
+            {num: 19, char: "Мінімальний кліренс", param: "350"},
+            {num: 20, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3410*1524*2200"}
+        ] 
+    },
+    { 
+        id: 10, 
+        category: "tractor", 
+        title: "Terra Force 454LXL", 
+        img: "img/Terra Force 454LXL.jpg", 
+        shortDesc: "Потужність 45.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "Terra Force"},
+            {num: 2, char: "Модель трактора", param: "Terra Force 454LXL"},
+            {num: 3, char: "Тип двигуна", param: "4-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "33,1 (45,0)"},
+            {num: 5, char: "Головна передача", param: "Пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540/1000"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "7.50－20.0(ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "11.2-28.0(ялинка)"},
+            {num: 14, char: "Робочий об'єм камеризгоряння (циліндрів), см³", param: "2545"},
+            {num: 15, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 16, char: "Обсяг паливного бака , л", param: "40"},
+            {num: 17, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкостей назад (4+1)х2"},
+            {num: 18, char: "Колісна база, мм", param: "1833"},
+            {num: 19, char: "Мінімальний кліренс", param: "350"},
+            {num: 20, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3410*1524*2200"}
+        ] 
+    },
+    { 
+        id: 11, 
+        category: "tractor", 
+        title: "TERRA FORCE 554", 
+        img: "img/TERRA FORCE 554.jpg", 
+        shortDesc: "Потужність 50.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "TERRA FORCE"},
+            {num: 2, char: "Модель трактора", param: "TERRA FORCE 554"},
+            {num: 3, char: "Тип двигуна", param: "Чотирьохциліндровий, 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "36,80 (50,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "7.50-20.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "11.20-28.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2400"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "3170"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкості назад (4+4) х2"},
+            {num: 17, char: "Особливості", param: "ПРОДУКЦІЯ НЕ МІСТИТЬ ПЕРЕДАВАЧІВ АБО ПЕРЕДАВАЧІВ І ПРИЙМАЧІВ У СВОЄМУ СКЛАДІ"},
+            {num: 18, char: "Додатково", param: "ПОСТАЧАЄТЬСЯ В КОМПЛЕКТІ З ІНСТРУМЕНТОМ ТА ПРИЛАДДЯМ (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 12, 
+        category: "tractor", 
+        title: "ДМТЗ 220Х", 
+        img: "img/ДМТЗ 220Х.jpg", 
+        shortDesc: "Потужність 22.0 к.с., колісна формула 4х2", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 220X"},
+            {num: 3, char: "Тип двигуна", param: "Одноциліндровий , 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "16,8 (22,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х2"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "5.00-12.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "7.50-16.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1403"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "6 швидкостей вперед, нейтральна, 2 швидкості назад(3+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 13, 
+        category: "tractor", 
+        title: "ДМТЗ 244", 
+        img: "img/ДМТЗ 244.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 244"},
+            {num: 3, char: "Тип двигуна", param: "3-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "17,6 (24,0)"},
+            {num: 5, char: "Головна передача", param: "пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "7.50－16.0 (ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "11.2-24.0 (ялинка)"},
+            {num: 14, char: "Діаметр циліндра / Хід поршня , мм", param: "85/90"},
+            {num: 15, char: "Робочий об'єм камеризгоряння (циліндрів), см³", param: "1531"},
+            {num: 16, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 17, char: "Обсяг паливного бака , л", param: "25"},
+            {num: 18, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкостей назад (4+1)х2"},
+            {num: 19, char: "Колісна база, мм", param: "1700"},
+            {num: 20, char: "Мінімальний кліренс", param: "350"},
+            {num: 21, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3100*1500*1900"}
+        ] 
+    },
+    { 
+        id: 14, 
+        category: "tractor", 
+        title: "ДМТЗ 244081", 
+        img: "img/ДМТЗ 244081.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "DMTZ"},
+            {num: 2, char: "Модель трактора", param: "DMTZ 244081"},
+            {num: 3, char: "Тип двигуна", param: "3-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "17,6 (24,0)"},
+            {num: 5, char: "Головна передача", param: "Пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "6.00－14.0(ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "9.50-20.0(ялинка)"},
+            {num: 14, char: "Діаметр циліндра / Хід поршня , мм", param: "85/90"},
+            {num: 15, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1531"},
+            {num: 16, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 17, char: "Обсяг паливного бака , л", param: "25"},
+            {num: 18, char: "Кількість швидкостей в коробці передач", param: "3 швидкостей вперед, нейтральна, 1 швидкостей назад (3+1)х2"},
+            {num: 19, char: "Колісна база, мм", param: "1560"},
+            {num: 20, char: "Мінімальний кліренс", param: "220"},
+            {num: 21, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3100х1240х1940"}
+        ] 
+    },
+    { 
+        id: 15, 
+        category: "tractor", 
+        title: "ДМТЗ 244НХ", 
+        img: "img/ДМТЗ 244НХ.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 244HX"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий, 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "7.50-16.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "11.20-24.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкості назад(4+1)х2"}
+        ] 
+    },
+    { 
+        id: 16, 
+        category: "tractor", 
+        title: "ДМТЗ 254Л", 
+        img: "img/ДМТЗ 254Л.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 254Л"},
+            {num: 3, char: "Тип двигуна", param: "3-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "17,6 (24,0)"},
+            {num: 5, char: "Головна передача", param: "пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "7.50－16.0 (ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "11.2-24.0 (ялинка)"},
+            {num: 14, char: "Діаметр циліндра / Хід поршня , мм", param: "85/90"},
+            {num: 15, char: "Робочий об'єм камеризгоряння (циліндрів), см³", param: "1531"},
+            {num: 16, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 17, char: "Обсяг паливного бака , л", param: "25"},
+            {num: 18, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкостей назад (4+1)х2"},
+            {num: 19, char: "Колісна база, мм", param: "1700"},
+            {num: 20, char: "Мінімальний кліренс", param: "350"},
+            {num: 21, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3100*1500*1900"}
+        ] 
+    },
+    { 
+        id: 17, 
+        category: "tractor", 
+        title: "ДМТЗ 255Х", 
+        img: "img/ДМТЗ 255Х.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 255X"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.00-14.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-20.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "6 швидкостей вперед, нейтральна, 2 швидкості назад (3+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 18, 
+        category: "tractor", 
+        title: "ДМТЗ 255ХL", 
+        img: "img/ДМТЗ 255ХL.jpg", 
+        shortDesc: "Потужність 24.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 255XL"},
+            {num: 3, char: "Тип двигуна", param: "Трьохциліндровий 4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "17,6 (24,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "6.50-16.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "9.50-24.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2200"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "1532"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкості назад (4+1)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    },
+    { 
+        id: 19, 
+        category: "tractor", 
+        title: "ДМТЗ 455Л", 
+        img: "img/ДМТЗ 455Л.png", 
+        shortDesc: "Потужність 45.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, ГУР", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 455Л"},
+            {num: 3, char: "Тип двигуна", param: "4-х циліндровий,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.)", param: "33,1 (45,0)"},
+            {num: 5, char: "Головна передача", param: "Пряма"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Оберти Валу відбору потужності об/хв", param: "540/1000"},
+            {num: 8, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 9, char: "Колісна формула", param: "4х4"},
+            {num: 10, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 11, char: "Гідро підсилювач керма(ГУР)", param: "+"},
+            {num: 12, char: "Розмір передніх шин", param: "7.50－20.0(ялинка)"},
+            {num: 13, char: "Розмір задніх шин", param: "11.2-28.0(ялинка)"},
+            {num: 14, char: "Діаметр циліндра / Хід поршня , мм", param: "90/100"},
+            {num: 15, char: "Робочий об'єм камеризгоряння (циліндрів), см³", param: "2543"},
+            {num: 16, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження"},
+            {num: 17, char: "Обсяг паливного бака , л", param: "38"},
+            {num: 18, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 8 швидкостей назад (4+4)х2"},
+            {num: 19, char: "Колісна база, мм", param: "1833"},
+            {num: 20, char: "Мінімальний кліренс", param: "350"},
+            {num: 21, char: "Габарити мінітрактора (Д / Ш / В), мм", param: "3410*1524*1860"}
+        ] 
+    },
+    { 
+        id: 20, 
+        category: "tractor", 
+        title: "ДМТЗ 504", 
+        img: "img/ДМТЗ 504.jpg", 
+        shortDesc: "Потужність 50.0 к.с., колісна формула 4х4", 
+        note: "Пряма передача, електричний стартер", 
+        specs: [
+            {num: 1, char: "Марка трактора", param: "ДМТЗ"},
+            {num: 2, char: "Модель трактора", param: "ДМТЗ 504"},
+            {num: 3, char: "Тип двигуна", param: "Чотирьохциліндровий ,4-х тактний"},
+            {num: 4, char: "Максимальна потужність двигуна, кВт (к.с.) при 2200 об/хв", param: "36,8 (50,0)"},
+            {num: 5, char: "Привод", param: "Пряма передача"},
+            {num: 6, char: "Тип палива", param: "Дизельне"},
+            {num: 7, char: "Система запуска двигуна", param: "Електричний стартер"},
+            {num: 8, char: "Колісна формула", param: "4х4"},
+            {num: 9, char: "Блокування заднього диференціалу", param: "+"},
+            {num: 10, char: "Розмір передніх шин", param: "7.50-20.0 (ялинка)"},
+            {num: 11, char: "Розмір задніх шин", param: "11.20-28.0 (ялинка)"},
+            {num: 12, char: "Номінальні оберти колінчастого валу двигуна, об / хв", param: "2400"},
+            {num: 13, char: "Робочий об'єм камери згоряння (циліндрів), см³", param: "3170"},
+            {num: 14, char: "Система охолодження двигуна", param: "Водяне радіаторне охолодження, циркуляційного типу"},
+            {num: 15, char: "Трансмісія", param: "Шестерний редуктор"},
+            {num: 16, char: "Кількість швидкостей в коробці передач", param: "8 швидкостей вперед, нейтральна, 2 швидкості назад(4+4)х2"},
+            {num: 17, char: "Додатково", param: "Постачається в комплекті з інструментом та приладдям (ЗІП)"}
+        ] 
+    }
+];
+
+  function renderCatalog(filtered) {
+    const container = document.getElementById('catalog-container')
+    container.innerHTML = ''
+    if (!filtered.length) {
+      container.innerHTML = `<div class="col-12 text-center py-5"><p class="fs-3 text-muted">Товарів за цим фільтром поки немає</p></div>`
+      return
+    }
+    filtered.forEach((p, index) => {
+      const delay = index * 80
+      container.innerHTML += `
+        <div class="col-6 col-md-4 col-lg-3" style="animation-delay: ${delay}ms">
+          <div class="product-card" onclick="showProductModal(${p.id})">
+            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" onerror="this.style.opacity='.25'"></div>
+            <div class="p-3 flex-grow-1 d-flex flex-column">
+              <h5 class="fw-bold mb-1" style="font-size:clamp(0.85rem,2.5vw,1.1rem)">${p.title}</h5>
+              <p class="text-muted mb-auto" style="font-size:clamp(0.75rem,2vw,0.95rem)">${p.shortDesc}</p>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top flex-wrap gap-1">
+                <span class="badge bg-warning text-dark">В наявності</span>
+                <button class="btn btn-sm btn-outline-dark rounded-pill px-2 px-md-3" style="font-size:0.75rem">Характеристики</button>
+              </div>
+            </div>
+          </div>
+        </div>`
+    })
+  }
+
+  window.showProductModal = function(id) {
+    const product = products.find(p => p.id === id)
+    if (!product) return
+
+    document.getElementById('modal-product-name').textContent = product.title
+    document.getElementById('modal-img').src = product.img
+    document.getElementById('modal-title').innerHTML = `Характеристики — ${product.title}`
+
+    const tbody = document.getElementById('modal-specs-body')
+    tbody.innerHTML = product.specs.map(s => `<tr><td class="fw-semibold">${s.num}</td><td>${s.char}</td><td class="fw-medium">${s.param}</td></tr>`).join('')
+
+    const noteEl = document.getElementById('modal-note')
+    noteEl.style.display = product.note ? 'block' : 'none'
+    if (product.note) noteEl.innerHTML = `<i class="bi bi-info-circle me-2"></i>${product.note}`
+
+    new bootstrap.Modal(document.getElementById('productModal')).show()
+  }
+
+  function animateCounters() {
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const target = parseInt(el.getAttribute('data-count'))
+      let count = 0
+      const increment = Math.ceil(target / 40)
+      const timer = setInterval(() => {
+        count += increment
+        if (count >= target) {
+          count = target
+          clearInterval(timer)
+        }
+        el.textContent = count + (target === 100 ? '%' : (target === 1000 ? '+' : ''))
+      }, 30)
+    })
+  }
+
+  function initScrollAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible')
+          if (entry.target.id === 'stats-bar') {
+            animateCounters()
+          }
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.2 })
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el)
+    })
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCatalog(products)
+    initScrollAnimations()
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'))
+        btn.classList.add('active')
+
+        const filter = btn.dataset.filter
+        const filtered = filter === 'all' ? products : products.filter(p => p.category === filter)
+        renderCatalog(filtered)
+      })
+    })
+
+  })
+</script>
+</body>
+</html>
